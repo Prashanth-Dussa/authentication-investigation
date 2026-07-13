@@ -1,0 +1,60 @@
+Project 5 – Authentication Investigation
+
+Objective:
+Investigate successful and failed authentication activity and understand how Windows records different types of logons.
+
+Queries Used:
+
+index=* EventCode=4624
+| table _time Account_Name Logon_Type host
+
+index=* EventCode=4625
+| table _time Account_Name host Logon_Type
+
+index=* EventCode=4625
+| stats count by Account_Name
+
+index=* EventCode=4625
+| top Account_Name
+
+index=* EventCode=4624
+| stats count by Logon_Type
+
+index=* EventCode=4624
+| stats count by Logon_Type
+| sort -count
+
+index=* EventCode=4624
+| top Logon_Type
+
+index=* EventCode=4625
+| stats count by Account_Name
+| sort -count
+
+index=* EventCode=4624
+| stats count by Account_Name
+| sort -count
+
+index=* (EventCode=4624 OR EventCode=4625)
+| stats count by host
+| sort -count
+
+index=* (EventCode=4624 OR EventCode=4625)
+| table _time EventCode Account_Name host
+
+index=* (EventCode=4624 OR EventCode=4625)
+| stats count by EventCode
+
+index=* (EventCode=4624 OR EventCode=4625)
+| stats count by EventCode
+| sort -count
+
+Learning:
+
+- Event ID 4624 records successful logons.
+- Event ID 4625 records failed logons.
+- Logon_Type describes how authentication occurred.
+- stats count by groups events.
+- top provides a shortcut for finding common values.
+- sort prioritizes investigation results.
+- Authentication activity can be analyzed by user and host.
